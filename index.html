@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>笔墨手书 - Markdown转手写图片工具</title>
+    <meta name="description" content="将Markdown文本转换为精美的手写风格图片，专为小红书、朋友圈分享优化">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Indie+Flower&family=Patrick+Hand&display=swap" rel="stylesheet">
+    
+    <!-- 中文字体 -->
+    <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body data-theme="paper">
+    <div class="app">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">✍️</span>
+                <span class="logo-text">笔墨手书</span>
+            </div>
+            <div class="header-actions">
+                <a href="https://github.com/yourusername/text-to-image-tool" target="_blank" class="btn-icon" title="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+            </div>
+        </header>
+
+        <!-- 主体区域 -->
+        <main class="main">
+            <!-- 左侧工具栏 -->
+            <aside class="sidebar left-sidebar">
+                <div class="panel">
+                    <h3 class="panel-title">🎨 样式设置</h3>
+                    
+                    <div class="control-group">
+                        <label>字体风格</label>
+                        <div class="font-options">
+                            <button class="font-btn active" data-font="caveat">
+                                <span class="font-preview" style="font-family: 'Caveat', cursive;">Aa</span>
+                                <span class="font-name">优雅手写</span>
+                            </button>
+                            <button class="font-btn" data-font="indie-flower">
+                                <span class="font-preview" style="font-family: 'Indie Flower', cursive;">Aa</span>
+                                <span class="font-name">活泼手写</span>
+                            </button>
+                            <button class="font-btn" data-font="dancing-script">
+                                <span class="font-preview" style="font-family: 'Dancing Script', cursive;">Aa</span>
+                                <span class="font-name">连笔手写</span>
+                            </button>
+                            <button class="font-btn" data-font="patrick-hand">
+                                <span class="font-preview" style="font-family: 'Patrick Hand', cursive;">Aa</span>
+                                <span class="font-name">清晰手写</span>
+                            </button>
+                            <button class="font-btn" data-font="lxgw-wenkai">
+                                <span class="font-preview" style="font-family: 'LXGW WenKai', serif;">文</span>
+                                <span class="font-name">霞鹜文楷</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>纸张背景</label>
+                        <div class="paper-options">
+                            <button class="paper-btn active" data-paper="classic-white">
+                                <div class="paper-preview" style="background: #FFFEF9;"></div>
+                                <span>经典白</span>
+                            </button>
+                            <button class="paper-btn" data-paper="cream">
+                                <div class="paper-preview" style="background: #FDF8F3;"></div>
+                                <span>奶油纸</span>
+                            </button>
+                            <button class="paper-btn" data-paper="kraft">
+                                <div class="paper-preview" style="background: #D4C5B5;"></div>
+                                <span>牛皮纸</span>
+                            </button>
+                            <button class="paper-btn" data-paper="grid">
+                                <div class="paper-preview" style="background: #FFFEF9; background-image: radial-gradient(#ddd 1px, transparent 1px); background-size: 20px 20px;"></div>
+                                <span>方格纸</span>
+                            </button>
+                            <button class="paper-btn" data-paper="lined">
+                                <div class="paper-preview" style="background: repeating-linear-gradient(#FFFEF9, #FFFEF9 31px, #e0e0e0 31px, #e0e0e0 32px);"></div>
+                                <span>横线本</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>配色主题</label>
+                        <div class="theme-options">
+                            <button class="theme-btn active" data-theme="paper" title="素雅纸张">
+                                <span class="theme-color" style="background: #E8B4B8;"></span>
+                            </button>
+                            <button class="theme-btn" data-theme="avocado" title="牛油果绿">
+                                <span class="theme-color" style="background: #A8C69F;"></span>
+                            </button>
+                            <button class="theme-btn" data-theme="caramel" title="焦糖拿铁">
+                                <span class="theme-color" style="background: #C4A77D;"></span>
+                            </button>
+                            <button class="theme-btn" data-theme="midnight" title="午夜蓝调">
+                                <span class="theme-color" style="background: #7A9CC6;"></span>
+                            </button>
+                            <button class="theme-btn" data-theme="peach" title="蜜桃乌龙">
+                                <span class="theme-color" style="background: #F5B7A6;"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label>字号 <span id="font-size-value">18</span>px</label>
+                        <input type="range" id="font-size" min="14" max="32" value="18" class="slider">
+                    </div>
+
+                    <div class="control-group">
+                        <label>行距 <span id="line-height-value">1.8</span></label>
+                        <input type="range" id="line-height" min="1.2" max="2.5" step="0.1" value="1.8" class="slider">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 中央编辑区 -->
+            <section class="editor-section">
+                <div class="editor-tabs">
+                    <button class="tab-btn active" data-tab="write">📝 编辑</button>
+                    <button class="tab-btn" data-tab="preview">👁️ 预览</button>
+                </div>
+                
+                <div class="editor-container">
+                    <div class="editor-toolbar">
+                        <button class="toolbar-btn" data-action="bold" title="加粗"><b>B</b></button>
+                        <button class="toolbar-btn" data-action="italic" title="斜体"><i>I</i></button>
+                        <button class="toolbar-btn" data-action="heading" title="标题">H</button>
+                        <button class="toolbar-btn" data-action="list" title="列表">☰</button>
+                        <button class="toolbar-btn" data-action="quote" title="引用">"</button>
+                        <span class="toolbar-divider"></span>
+                        <button class="toolbar-btn" data-action="clear" title="清空">🗑️</button>
+                    </div>
+                    <textarea id="markdown-input" class="markdown-editor" placeholder="在这里输入或粘贴 Markdown 文本...
+
+支持：
+# 一级标题
+## 二级标题
+**粗体**
+*斜体*
+- 列表项
+> 引用
+
+试试粘贴一段文字看看效果！"></textarea>
+                    <div class="editor-footer">
+                        <span id="char-count">0 字</span>
+                        <span id="page-estimate">约 1 页</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 右侧预览区 -->
+            <aside class="sidebar right-sidebar">
+                <div class="preview-header">
+                    <h3 class="panel-title">📱 小红书预览</h3>
+                    <div class="export-actions">
+                        <button id="export-png" class="btn-primary">
+                            <span>📥 导出 PNG</span>
+                        </button>
+                        <button id="export-jpg" class="btn-secondary">
+                            <span>导出 JPG</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="preview-container">
+                    <div id="preview-wrapper" class="preview-wrapper">
+                        <!-- 预览画布将在这里生成 -->
+                    </div>
+                    
+                    <div class="pagination-controls">
+                        <button id="prev-page" class="page-btn" disabled>◀</button>
+                        <span class="page-indicator">
+                            <span id="current-page">1</span> / <span id="total-pages">1</span>
+                        </span>
+                        <button id="next-page" class="page-btn" disabled>▶</button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>笔墨手书 - 让文字更有温度 | 专为小红书优化 1242×1660px</p>
+        </footer>
+    </div>
+
+    <!-- 加载动画 -->
+    <div id="loading" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p>正在生成图片...</p>
+    </div>
+
+    <!-- 下载预览模态框 -->
+    <div id="download-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📥 图片已生成</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="download-preview"></div>
+                <p class="modal-tip">右键点击图片可以保存，或直接点击下方按钮下载</p>
+            </div>
+            <div class="modal-footer">
+                <button id="download-btn" class="btn-primary">💾 保存到本地</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
